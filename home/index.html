@@ -19,3 +19,416 @@
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart's Personal Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/feature2.css?version=0.7">
+</head>
+
+<body>
+
+    <div class="ticker">
+        ✦ welcome to my page ✦ a peek into my life ✦ made with love ✦ welcome to my page ✦
+    </div>
+
+    <div class="container bento" id="app">
+
+        <div class="hero">
+            <h1>Sneak Peek of My Life</h1>
+            <p>♡ Elyza Heart A. Luego ♡</p>
+            <div class="menu">
+                <a href="#about">About Me</a>
+                <a href="#education">Education</a>
+                <a href="#goals">Goals</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#guestbook">Guestbook</a>
+                <a href="#" class="more-btn" @click.prevent="showMore = true">More About Me</a>
+            </div>
+        </div>
+
+        <div class="window photo">
+            <div class="titlebar"><h2>heart.jpg</h2><span>_ □ x</span></div>
+            <div class="content profile">
+                <img src="../image/image1.jpg" alt="Photo of Heart">
+                <h3>Elyza Heart A. Luego</h3>
+                <p>Computer Science (CS251)</p>
+            </div>
+        </div>
+
+        <div class="window about " id="about">
+            <div class="titlebar"><h2>About Me</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>Hello! My name is <b>Elyza Heart A. Luego</b>, but my friends usually call me <b>Heart</b>.</p>
+            <p>I would describe myself as a lazy but hardworking person. I sometimes cram my schoolworks, but I always manage to get things done and submit them on time.</p>
+            <p>I consider myself a responsible person whenever I am given tasks. I am also an introvert who enjoys quieter environments and spending time with people I am comfortable with.</p>
+            <p><b>Fun fact:</b> I may procrastinate sometimes, but I always find a way to get things done!</p>
+            </div>
+        </div>
+
+        <div class="window goals lilac" id="goals">
+            <div class="titlebar"><h2>Goals in Life / Dream</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>One of my goals is to finish my degree and find a job where I can use the skills I learned in college. I want to become financially stable, support my family, and enjoy the things I worked hard for.</p>
+            <p>My dream is to travel around the world and experience different places and cultures. I also hope to find a job that allows me to work online while traveling.</p>
+            <p><b>My reminder:</b> <i>"Work hard now so I can enjoy the little things later."</i></p>
+            </div>
+        </div>
+
+        <div class="window edu " id="education">
+            <div class="titlebar"><h2>Education / Achievements</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>Here is a little overview of my educational background throughout high school.</p>
+            <table>
+                <tr>
+                    <th>Grade Level</th>
+                    <th>School</th>
+                    <th>Location</th>
+                </tr>
+                <tr>
+                    <td>Grade 9 - 10</td>
+                    <td>Villaba National High School</td>
+                    <td>Villaba, Leyte</td>
+                </tr>
+                <tr>
+                    <td>Grade 11</td>
+                    <td>Holy Child High School</td>
+                    <td>Villaba, Leyte</td>
+                </tr>
+                <tr>
+                    <td>Grade 12</td>
+                    <td>Brixton Senior High School</td>
+                    <td>Caloocan City</td>
+                </tr>
+            </table>
+            </div>
+        </div>
+
+        <div class="window course lilac" id="course">
+            <div class="titlebar"><h2>My Course</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>I am currently taking <b>Computer Science (CS251)</b>. I initially decided to try coding out of curiosity, but when I started learning more about it, I realized that I actually enjoyed it.</p>
+            <p>I am still learning, but I look forward to discovering more about programming and technology.</p>
+            </div>
+        </div>
+
+        <div class="window it lilac" id="it">
+            <div class="titlebar"><h2>IT Experience</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>Throughout my studies, I have had the chance to explore different programming languages and technologies.</p>
+            <p>Some of the things I have learned include:</p>
+            <ul>
+                <li>Python Programming</li>
+                <li>Java Programming</li>
+                <li>HTML and Web Development</li>
+                <li>UI/UX Design</li>
+            </ul>
+            <p>I also worked on a UI/UX project called <b>CommunityLink</b>, where I experienced designing an application and learning how users interact with it.</p>
+            </div>
+        </div>
+
+        <div class="window hobbies " id="hobbies">
+            <div class="titlebar"><h2>Hobbies / Interests</h2><span>_ □ x</span></div>
+            <div class="content">
+            <p>During my free time, I enjoy watching K-dramas, listening to K-pop, playing online games, and browsing the internet.</p>
+            <p>Some of my favorite activities are:</p>
+            <ol>
+                <li>Watching K-dramas</li>
+                <li>Listening to K-pop</li>
+                <li>Playing online games</li>
+                <li>Browsing the internet</li>
+                <li>Going out with family and friends</li>
+            </ol>
+            </div>
+        </div>
+
+        <div class="window gallery-box" id="gallery">
+            <div class="titlebar"><h2>Picture Gallery</h2><span>_ □ x</span></div>
+            <div class="content">
+                <p>A little peek into my life through pictures: my coffee, our gala, and other moments I want to remember.</p>
+                <button type="button" @click="showPictures = !showPictures">Show / Hide Pictures</button>
+                <div class="gallery" id="pictures" v-show="showPictures">
+                    <img v-for="pic in pictures" :src="pic.src" :alt="pic.alt">
+                </div>
+                <p class="caption">Little moments, favorite people, and happy memories. ♡</p>
+            </div>
+        </div>
+
+        <div class="window guestbook" id="guestbook">
+            <div class="titlebar"><h2>Guestbook</h2><span>_ □ x</span></div>
+            <div class="content">
+                <h3 class="section-title">Let me know you visited!</h3>
+                <div class="guestbook-layout">
+
+                    <div class="guest-form">
+                        <label for="guestName">Your name:</label>
+                        <input type="text" id="guestName" v-model="guestName" placeholder="Write your name here">
+
+                        <label for="guestMessage">Your message:</label>
+                        <textarea id="guestMessage" rows="4" v-model="guestMessage" placeholder="Leave a message..."></textarea>
+
+                        <button type="button" @click="signGuestbook">Sign Guestbook ✎</button>
+                    </div>
+
+                    <div class="entries">
+                        <p><b>Visitors who signed:</b></p>
+                        <p v-if="entries.length == 0">No entries yet. Be the first to sign! ♡</p>
+                        <div class="entry" v-for="entry in entries">
+                            <p>{{ entry.message }}</p>
+                            <small>— {{ entry.name }} ♡ {{ entry.date }}</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="window connect" id="connect">
+            <div class="titlebar"><h2>Connect With Me</h2><span>_ □ x</span></div>
+            <div class="content">
+                <p>Connect with me through:</p>
+                <div class="connect-list">
+                    <span><b>Instagram</b> - @zaelyrr</span>
+                    <span><b>LinkedIn</b> - Elyza Heart Luego</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="window resources" id="resources">
+            <div class="titlebar"><h2>Resources</h2><span>_ □ x</span></div>
+            <div class="content">
+                <p>Credits for the websites, videos, and other resources I used while making this website:</p>
+                <div class="res-columns">
+
+                    <div>
+                        <h3 class="res-title">Code &amp; Tutorials</h3>
+                        <ul>
+                            <li><b>Vue.js 3 Framework:</b> Used for the Picture Gallery, "More About Me" pop-up, and Guestbook components – <a href="https://vuejs.org/" target="_blank">vuejs.org</a></li>
+                            <li><b>Telerik Blogs - Vue Basics (Vue 3 Directives):</b> Reference for v-for, v-if, v-show, v-model, and @click – <a href="https://www.telerik.com/blogs/vue-basics-comprehensive-guide-vue-3-directives" target="_blank">telerik.com</a></li>
+                            <li><b>W3Schools - CSS/JS Modal:</b> Reference for the pop-up box (fixed overlay) – <a href="https://www.w3schools.com/howto/howto_css_modals.asp" target="_blank">w3schools.com</a></li>
+                            <li><b>MDN Web Docs - localStorage:</b> Reference for saving the guestbook entries in the browser – <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank">developer.mozilla.org</a></li>
+                            <li><b>MDN Web Docs - object-fit:</b> Reference for fitting the manhwa cover images inside their boxes – <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit" target="_blank">developer.mozilla.org</a></li>
+                            <li><b>W3Schools:</b> Reference for Responsive Web Design (RWD) Grid layout basics – <a href="https://www.w3schools.com/css/css_rwd_intro.asp" target="_blank">w3schools.com</a></li>
+                            <li><b>W3C Markup &amp; CSS Validators:</b> Used to validate HTML5 and CSS3 compliance – <a href="https://validator.w3.org/" target="_blank">HTML Validator</a> | <a href="https://jigsaw.w3.org/css-validator/" target="_blank">CSS Validator</a></li>
+                            <li><b>AI Assist (Claude):</b> Starter template guide for Pop-up button and etc. – <a href="https://claude.ai/share/5adca0eb-8478-47e1-80fa-7a1755ee53b1">Ai AssistE</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="res-title">Manhwa Images Links</h3>
+                        <ol>
+                            <li>Villains are destined to die – <a href="https://www.goodreads.com/book/show/61398894-villains-are-destined-to-die-vol-1" target="_blank">Goodreads</a></li>
+                            <li>Who made me a princess – <a href="https://mitpressbookstore.mit.edu/book/9798891601154" target="_blank">MIT Press Bookstore</a></li>
+                            <li>I'll be the matriarch in this life – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1chlzt0/any_recommendations_thats_also_for_male_audience/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Pharaoh's concubine – <a href="https://m.webnovel.com/comic/pharaoh%27s-concubine_18728338806914901" target="_blank">Webnovel</a></li>
+                            <li>The villainess turns the hourglass – <a href="https://www.goodreads.com/book/show/166395789-the-villainess-turns-the-hourglass-vol-1" target="_blank">Goodreads</a></li>
+                            <li>Actually, i was the real one – <a href="https://actually-i-was-the-real-one.fandom.com/wiki/Season_2" target="_blank">Fandom Wiki</a></li>
+                            <li>Author of my own destiny – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1geab8j/author_of_my_own_destiny_does_this_get_any_better/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Doctor elise: the royal lady with the lamp – <a href="https://www.reddit.com/r/OtomeIsekai/comments/l9iasg/doctor_elise_okay_why_didnt_anyone_recommend_this/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                            <li>Miss not so sidekick – <a href="https://www.reddit.com/r/OtomeIsekai/comments/1mgjbx6/miss_notso_sidekick_new_specials_run_has_started/" target="_blank">Reddit (r/OtomeIsekai)</a></li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="popup-bg" v-if="showMore">
+            <div class="window popup-box">
+                <div class="titlebar"><h2>More About Me</h2><span>_ □ x</span></div>
+                <div class="content">
+
+                    <div class="tabs">
+                        <button type="button" :class="{ active: tab == 'music' }" @click="tab = 'music'">Music List</button>
+                        <button type="button" :class="{ active: tab == 'manhwa' }" @click="tab = 'manhwa'">Manhwa</button>
+                        <button type="button" :class="{ active: tab == 'kdrama' }" @click="tab = 'kdrama'">K-Dramas</button>
+                    </div>
+
+                    <div v-show="tab == 'music'">
+                        <h3 class="section-title">Music List</h3>
+                        <div class="song-list">
+                            <div class="song" v-for="song in songs"><span class="play">▶</span>{{ song }}</div>
+                        </div>
+                    </div>
+
+                    <div v-show="tab == 'manhwa'">
+                        <h3 class="section-title">Manhwa</h3>
+                        <div class="manhwa-grid">
+                            <div class="manhwa-item" v-for="book in manhwas">
+                                <img :src="book.image" :alt="book.title">
+                                <p>{{ book.title }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-show="tab == 'kdrama'">
+                        <h3 class="section-title">K-Dramas</h3>
+                        <img class="kdrama-img" src="../image/Kdramas.jpg" alt="Collage of my favorite K-dramas">
+                        <p class="caption">{{ kdramas.length }} dramas and counting ♡</p>
+                        <div class="kdrama-list">
+                            <span v-for="drama in kdramas">{{ drama }}</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="close-btn" @click="showMore = false">Close</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="ticker">
+        ✦ thank you for visiting ✦ come back soon ✦ thank you for visiting ✦ come back soon ✦
+    </div>
+
+    <div class="footer">
+        <h3>Thank you for visiting my website! ♡</h3>
+        <p>Created by Elyza Heart A. Luego</p>
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    // gallery
+                    showPictures: true,
+                    pictures: [
+                        { src: "../image/image2.jpg", alt: "My life picture 2" },
+                        { src: "../image/image3.jpg", alt: "My life picture 3" },
+                        { src: "../image/image4.jpg", alt: "My life picture 4" },
+                        { src: "../image/image5.jpg", alt: "My life picture 5" },
+                        { src: "../image/image6.jpg", alt: "My life picture 6" },
+                        { src: "../image/image7.jpg", alt: "My life picture 7" },
+                        { src: "../image/image8.jpg", alt: "My life picture 8" },
+                        { src: "../image/image9.jpg", alt: "My life picture 9" },
+                        { src: "../image/image10.jpg", alt: "My life picture 10" },
+                        { src: "../image/image11.jpg", alt: "My life picture 11" },
+                        { src: "../image/image12.jpg", alt: "My life picture 12" },
+                        { src: "../image/image13.jpg", alt: "My life picture 13" },
+                        { src: "../image/image14.jpg", alt: "My life picture 14" },
+                        { src: "../image/image15.jpg", alt: "My life picture 15" }
+                    ],
+
+                    // more about me pop-up
+                    showMore: false,
+                    tab: "music",
+
+                    songs: [
+                        "Hate that i made you love me",
+                        "Drop dead",
+                        "Mata sa mata",
+                        "Isip",
+                        "La la lost you",
+                        "Take a chance with me",
+                        "Man i need",
+                        "Needy",
+                        "Tally",
+                        "Bittersweet",
+                        "About you",
+                        "Snow on the beach",
+                        "Handlebars",
+                        "Ain't in la",
+                        "Strawberries and cig"
+                    ],
+
+                    manhwas: [
+                        { title: "Villains are destined to die", image: "../image/villains are destined to die.jpg" },
+                        { title: "Who made me a princess", image: "../image/who made me a princess.jpg" },
+                        { title: "I'll be the matriarch in this life", image: "../image/i'll be the matriarch in this life.jpg" },
+                        { title: "Pharaoh's concubine", image: "../image/pharaoh's concubine.jpg" },
+                        { title: "The villainess turns the hourglass", image: "../image/the villainess turns the hourglass.jpg" },
+                        { title: "Actually, i was the real one", image: "../image/actually i was the real one.jpg" },
+                        { title: "Author of my own destiny", image: "../image/author of my own destiny.jpg" },
+                        { title: "Doctor elise: the royal lady with the lamp", image: "../image/doctor elise the royal lady with the lamp.jpg" },
+                        { title: "Miss not so sidekick", image: "../image/miss not so sidekick.jpg" }
+                    ],
+
+                    kdramas: [
+                        "The Heirs",
+                        "Oh My Venus",
+                        "Descendants of the Sun",
+                        "Goblin",
+                        "Scarlet Heart Ryeo",
+                        "W: two worlds apart",
+                        "While you were sleeping",
+                        "What's wrong with secretary Kim",
+                        "Crash Landing on you",
+                        "Extraordinary you",
+                        "True Beauty",
+                        "Nevertheless",
+                        "2521",
+                        "Business Proposal",
+                        "Alchemy of Souls",
+                        "See you in my 19th life",
+                        "My Demon",
+                        "Queen of Tears",
+                        "Lovely Runner",
+                        "Shooting Stars",
+                        "Love Next Door",
+                        "Dear X",
+                        "Hierarchy",
+                        "Blue Birthday",
+                        "Love Alarm (S1 lang panoorin mo kung ako sayo)",
+                        "The King: Eternal Monarch",
+                        "Doona!",
+                        "Love in the Moonlight",
+                        "Family by Choice",
+                        "Head Over Heels",
+                        "Bon Appetit Your Majesty",
+                        "When Life Gives You Tangerines",
+                        "The Judge from hell",
+                        "Happiness",
+                        "The haunted palace",
+                        "Mr.Plankton",
+                        "I'm not a robot",
+                        "Pinocchio"
+                    ],
+
+                    // guestbook
+                    guestName: "",
+                    guestMessage: "",
+                    entries: []
+                };
+            },
+
+            methods: {
+                signGuestbook() {
+                    //to make sure both boxes are filled in
+                    if (this.guestName == "" || this.guestMessage == "") {
+                        alert("Please write your name and your message first!");
+                        return;
+                    }
+
+                    this.entries.unshift({
+                        name: this.guestName,
+                        message: this.guestMessage,
+                        date: new Date().toLocaleDateString()
+                    });
+
+                    this.guestName = "";
+                    this.guestMessage = "";
+
+                    //to save the entries
+                    localStorage.setItem("guestbook", JSON.stringify(this.entries));
+                }
+            },
+
+            mounted() {
+                const saved = localStorage.getItem("guestbook");
+                if (saved) {
+                    this.entries = JSON.parse(saved);
+                }
+            }
+        }).mount("#app");
+    </script>
+
+</body>
+</html>
